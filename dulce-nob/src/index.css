@@ -1,0 +1,120 @@
+/* ===== GLOBAL STYLES - DULCE NOB ===== */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --pink-light: #ffe0ef;
+  --pink-mid: #ffb3d1;
+  --pink-main: #f472b6;
+  --pink-deep: #db2777;
+  --pink-dark: #9d174d;
+  --cream: #fff5f8;
+  --white: #ffffff;
+  --text-dark: #5b1a38;
+  --text-mid: #9d174d;
+  --gold: #d4a017;
+  --mint: #a7f3d0;
+  --lavender: #e9d5ff;
+  --shadow-pink: 0 4px 20px rgba(244, 114, 182, 0.35);
+  --shadow-deep: 0 8px 40px rgba(157, 23, 77, 0.2);
+  --font-title: 'Pacifico', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar rosa */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--pink-light); }
+::-webkit-scrollbar-thumb { background: var(--pink-main); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--pink-deep); }
+
+/* Decoraciones flotantes globales */
+.candy-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.candy-bg span {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.12;
+  animation: floatCandy linear infinite;
+}
+
+@keyframes floatCandy {
+  0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.12; }
+  90%  { opacity: 0.12; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Page wrapper */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 70px);
+  padding-top: 80px;
+}
+
+/* Shared card style */
+.candy-card {
+  background: white;
+  border-radius: 20px;
+  border: 2px solid var(--pink-mid);
+  box-shadow: var(--shadow-pink);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.candy-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-deep);
+}
+
+/* Titles */
+.page-title {
+  font-family: var(--font-title);
+  color: var(--pink-deep);
+  text-shadow: 2px 2px 0 var(--pink-mid);
+}
+
+/* Buttons */
+.btn-candy {
+  background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(244,114,182,0.4);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn-candy:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(219,39,119,0.5);
+}
+
+.btn-candy:active {
+  transform: translateY(0);
+}
